@@ -27,33 +27,38 @@ async def start_command(client: Client, message: Message):
             base64_string = text.split(" ", 1)[1]
         except:
             return
-        string = await decode(base64_string)
+        try:
+            string = await decode(base64_string)
+        except (ValueError, UnicodeError) as e:
+            client.LOGGER(__name__).warning("Invalid start link payload: %s", e)
+            await message.reply_text("Invalid file link.")
+            return
         argument = string.split("-")
+        if argument[0] != "get" or len(argument) not in (2, 3):
+            await message.reply_text("Invalid file link.")
+            return
         if len(argument) == 3:
             try:
-                start = int(int(argument[1]) / abs(client.db_channel.id))
-                end = int(int(argument[2]) / abs(client.db_channel.id))
-            except:
+                start = int(argument[1]) // abs(client.db_channel.id)
+                end = int(argument[2]) // abs(client.db_channel.id)
+            except (ValueError, ZeroDivisionError):
+                await message.reply_text("Invalid file link.")
                 return
             if start <= end:
-                ids = range(start,end+1)
+                ids = range(start, end + 1)
             else:
-                ids = []
-                i = start
-                while True:
-                    ids.append(i)
-                    i -= 1
-                    if i < end:
-                        break
+                ids = range(start, end - 1, -1)
         elif len(argument) == 2:
             try:
-                ids = [int(int(argument[1]) / abs(client.db_channel.id))]
-            except:
+                ids = [int(argument[1]) // abs(client.db_channel.id)]
+            except (ValueError, ZeroDivisionError):
+                await message.reply_text("Invalid file link.")
                 return
         temp_msg = await message.reply("Please wait...")
         try:
             messages = await get_messages(client, ids)
-        except:
+        except Exception:
+            client.LOGGER(__name__).exception("Failed to retrieve linked messages")
             await message.reply_text("Something went wrong..!")
             return
         await temp_msg.delete()
