@@ -9,7 +9,7 @@ from helper_func import get_readable_time
 async def stats(bot: Bot, message: Message):
     now = datetime.now()
     delta = now - bot.uptime
-    time = get_readable_time(delta.seconds)
+    time = get_readable_time(int(delta.total_seconds()))
     await message.reply(BOT_STATS_TEXT.format(uptime=time))
 
 @Bot.on_message(filters.private & filters.incoming)
