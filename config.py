@@ -17,7 +17,14 @@ APP_ID = int(os.environ.get("APP_ID", ""))
 API_HASH = os.environ.get("API_HASH", "")
 
 #Your db channel Id
-CHANNEL_ID = int(os.environ.get("CHANNEL_ID", ""))
+CHANNEL_ID = os.environ.get("CHANNEL_ID", "").strip()
+if not CHANNEL_ID:
+    raise ValueError("CHANNEL_ID must be a numeric channel ID or a public @username.")
+try:
+    CHANNEL_ID = int(CHANNEL_ID)
+except ValueError:
+    if not CHANNEL_ID.startswith("@"):
+        raise ValueError("CHANNEL_ID must be a numeric channel ID or a public @username.")
 
 #OWNER ID
 OWNER_ID = int(os.environ.get("OWNER_ID", ""))
