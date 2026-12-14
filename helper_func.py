@@ -50,15 +50,13 @@ async def get_messages(client, message_ids):
                 message_ids=temb_ids
             )
         except FloodWait as e:
-            await asyncio.sleep(e.x)
+            await asyncio.sleep(e.value)
             msgs = await client.get_messages(
                 chat_id=client.db_channel.id,
                 message_ids=temb_ids
             )
-        except:
-            pass
-        total_messages += len(temb_ids)
         messages.extend(msgs)
+        total_messages += len(temb_ids)
     return messages
 
 async def get_message_id(client, message):
@@ -108,14 +106,27 @@ def get_readable_time(seconds: int) -> str:
 
 async def delete_file(messages, client, process):
     await asyncio.sleep(AUTO_DELETE_TIME)
+    failed = 0
     for msg in messages:
-        try:
-            await client.delete_messages(chat_id=msg.chat.id, message_ids=[msg.id])
-        except Exception as e:
-            await asyncio.sleep(e.x)
-            print(f"The attempt to delete the media {msg.id} was unsuccessful: {e}")
+        while True:
+            try:
+                await client.delete_messages(chat_id=msg.chat.id, message_ids=[msg.id])
+                break
+            except FloodWait as e:
+                await asyncio.sleep(e.value)
+            except Exception:
+                logging.getLogger(__name__).exception(
+                    "Failed to delete copied message %s", msg.id
+                )
+                failed += 1
+                break
 
-    await process.edit_text(AUTO_DEL_SUCCESS_MSG)
+    if failed:
+        await process.edit_text(
+            f"Automatic deletion completed with errors. Failed to delete {failed} file(s)."
+        )
+    else:
+        await process.edit_text(AUTO_DEL_SUCCESS_MSG)
 
 
 subscribed = filters.create(is_subscribed)
