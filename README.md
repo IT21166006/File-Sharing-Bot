@@ -77,6 +77,9 @@ The fastest way to deploy the application is to click the **Deploy to Koyeb** bu
 
 [![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/CodeXBotz/File-Sharing-Bot&branch=koyeb&name=filesharingbot)
 
+#### Run locally on Windows
+
+Double-click `run_bot.bat` from the project folder. It starts the bot with the `.venv` virtual environment and keeps the console open so you can see startup errors.
 
 #### Deploy in your VPS
 ````bash
