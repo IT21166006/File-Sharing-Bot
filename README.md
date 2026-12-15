@@ -58,6 +58,12 @@ We encourage all developers to contribute ideas, report bugs, and share improvem
 
 ##
 ### Installation
+#### Deploy on Render
+
+Connect this repository's `render-deploy` branch to Render as a Blueprint and use the included `render.yaml`. Enter the required environment variables in Render when prompted; never upload `.env` or commit its values.
+
+The Blueprint uses Render's free web-service plan for testing. Free services can spin down when idle, so this is not guaranteed to keep the bot online continuously. A continuously running Render worker requires a paid plan.
+
 #### Deploy on Heroku
 **BEFORE YOU DEPLOY ON HEROKU, YOU SHOULD FORK THE REPO AND CHANGE ITS NAME TO ANYTHING ELSE**<br>
 [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy)</br>
