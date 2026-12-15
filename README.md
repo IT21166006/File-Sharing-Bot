@@ -58,11 +58,14 @@ We encourage all developers to contribute ideas, report bugs, and share improvem
 
 ##
 ### Installation
-#### Deploy on Render
+#### Deploy on Koyeb
 
-Connect this repository's `render-deploy` branch to Render as a Blueprint and use the included `render.yaml`. Enter the required environment variables in Render when prompted; never upload `.env` or commit its values.
+1. Connect the GitHub repository and select the `koyeb-deploy` branch.
+2. Select the **Buildpack** builder (not Dockerfile), use the **Web Service** type, and run `python3 main.py`.
+3. Expose port `8080` over HTTP and set `PORT` to `8080`.
+4. Add `TG_BOT_TOKEN`, `APP_ID`, `API_HASH`, `OWNER_ID`, `CHANNEL_ID`, and `DATABASE_URL` as Koyeb environment variables. Use the public channel username for `CHANNEL_ID`; never upload `.env` or commit its values.
 
-The Blueprint uses Render's free web-service plan for testing. Free services can spin down when idle, so this is not guaranteed to keep the bot online continuously. A continuously running Render worker requires a paid plan.
+The free instance is limited to one Web Service per organization and scales to zero after one hour without traffic. It is suitable for testing, not reliable 24/7 bot operation.
 
 #### Deploy on Heroku
 **BEFORE YOU DEPLOY ON HEROKU, YOU SHOULD FORK THE REPO AND CHANGE ITS NAME TO ANYTHING ELSE**<br>
